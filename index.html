@@ -445,9 +445,91 @@
         </div>`;
     }
 
-    // ------------------------------------------------------------------------
-    // 3. UTILITAS UMUM, KEAMANAN SHA-256, VALIDASI & PENILAIAN OTOMATIS
-    // ------------------------------------------------------------------------
+    let kombelLogoUid = 0;
+
+    // Logo resmi Komunitas Belajar Jaka Tarub 1 (Inline SVG presisi tinggi, 100% offline & siap cetak)
+    function kombelLogoSvg(size = 56) {
+      const uid = ++kombelLogoUid;
+      // Helper pembentuk titik poligon bintang 5 sudut
+      const starPts = (cx, cy, rOut, rIn) => {
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const ang = (Math.PI / 5) * i - Math.PI / 2;
+          const r = i % 2 === 0 ? rOut : rIn;
+          pts.push(`${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)}`);
+        }
+        return pts.join(' ');
+      };
+      const stars = [
+        [20, 70, 12.5, 5.0],
+        [46, 44, 10.8, 4.3],
+        [77, 25, 9.4, 3.8],
+        [107, 15, 7.6, 3.0],
+        [133, 15, 7.6, 3.0],
+        [163, 25, 9.4, 3.8],
+        [194, 44, 10.8, 4.3],
+        [220, 70, 12.5, 5.0],
+      ];
+      // Bulir daun padi emas melengkung di bagian bawah (simetris kiri & kanan)
+      const leftLeaves = [
+        [36, 248, -28], [48, 256, -24], [62, 263, -20], [77, 269, -15], [93, 273, -10], [108, 276, -4],
+      ];
+      const rightLeaves = [
+        [204, 248, 28], [192, 256, 24], [178, 263, 20], [163, 269, 15], [147, 273, 10], [132, 276, 4],
+      ];
+      const leafSvg = (arr, dir) => arr.map(([x, y, rot]) => `
+        <g transform="translate(${x},${y}) rotate(${rot})">
+          <ellipse cx="0" cy="-4.5" rx="6.2" ry="2.8" fill="#F2B738" transform="rotate(${dir * -28})" />
+          <ellipse cx="0" cy="4.5" rx="6.2" ry="2.8" fill="#F2B738" transform="rotate(${dir * 28})" />
+        </g>`).join('');
+
+      return `
+        <div class="inline-flex items-center justify-center bg-transparent shrink-0" style="width:${size}px;height:${size}px;" title="Komunitas Belajar Jaka Tarub 1">
+          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 290" class="w-full h-full drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]">
+            <defs>
+              <!-- Busur teks lebar & halus agar tulisan "Komunitas Belajar" tampil utuh tanpa terpotong -->
+              <path id="kombelArc_${uid}" d="M 20,92 Q 120,18 220,92" fill="none" />
+            </defs>
+            <!-- 8 Bintang Emas Melengkung -->
+            ${stars.map(([cx, cy, ro, ri]) => `<polygon points="${starPts(cx, cy, ro, ri)}" fill="#F2B738" />`).join('')}
+
+            <!-- Teks Melengkung Komunitas Belajar -->
+            <text fill="#8B1E0F" stroke="#FFFFFF" stroke-width="2.2" paint-order="stroke fill" stroke-linejoin="round" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="18.5" letter-spacing="0.4">
+              <textPath href="#kombelArc_${uid}" xlink:href="#kombelArc_${uid}" startOffset="50%" text-anchor="middle">Komunitas Belajar</textPath>
+            </text>
+
+            <!-- Figur Manusia Abstrak Merah Marun -->
+            <circle cx="120" cy="82" r="18" fill="#8B1E0F" />
+            <path d="M 38,82 Q 92,84 120,116 Q 148,84 202,82 Q 146,102 120,188 Q 94,102 38,82 Z" fill="#8B1E0F" />
+
+            <!-- Buku Terbuka (Lapisan Dalam Biru Dongker & Luar Merah Marun) -->
+            <path d="M 34,86 L 38,168 Q 84,162 118,189 Q 82,172 34,176 Z" fill="#162F42" />
+            <path d="M 206,86 L 202,168 Q 156,162 122,189 Q 158,172 206,176 Z" fill="#162F42" />
+            <path d="M 28,108 L 31,178 Q 78,170 116,190 Q 75,181 24,190 Z" fill="#8B1E0F" />
+            <path d="M 212,108 L 209,178 Q 162,170 124,190 Q 165,181 216,190 Z" fill="#8B1E0F" />
+
+            <!-- Ekor Pita Merah Marun Kiri & Kanan -->
+            <polygon points="4,203 24,203 24,240 4,240 14,221" fill="#8B1E0F" />
+            <polygon points="236,203 216,203 216,240 236,240 226,221" fill="#8B1E0F" />
+
+            <!-- Banner Biru Dongker JAKA TARUB 1 -->
+            <rect x="24" y="190" width="192" height="39" rx="2" fill="#162F42" />
+            <text x="120" y="217" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="20.5" letter-spacing="1.8">JAKA TARUB 1</text>
+
+            <!-- Lengkungan Perisai Bawah -->
+            <path d="M 76,233 Q 120,258 164,233 Z" fill="#8B1E0F" />
+            <path d="M 60,233 Q 120,270 180,233 L 171,233 Q 120,261 69,233 Z" fill="#162F42" />
+
+            <!-- Batang & Daun Padi Emas -->
+            <path d="M 30,244 Q 72,272 117,278" fill="none" stroke="#F2B738" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M 210,244 Q 168,272 123,278" fill="none" stroke="#F2B738" stroke-width="2.4" stroke-linecap="round" />
+            ${leafSvg(leftLeaves, 1)}
+            ${leafSvg(rightLeaves, -1)}
+          </svg>
+        </div>`;
+    }
+
+    // Helper sanitasi teks HTML agar tampilan aman dan bebas error
     function escHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -2704,7 +2786,7 @@ Kembalikan HANYA JSON ARRAY valid berisi ${count} objek:
       <div class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
         <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-5 text-center lg:text-left space-y-5 animate-fade-up">
-            <div class="flex justify-center lg:justify-start">${mascotSvg(92)}</div>
+            <div class="flex items-center justify-center lg:justify-start gap-4">${kombelLogoSvg(86)}${mascotSvg(86)}</div>
             <div>
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 text-xs font-bold mb-3">
                 ${iconSvg('zap', 'w-3.5 h-3.5')} PLATFORM ASESMEN SD 3D NEON (HTML MANDIRI)
@@ -2733,10 +2815,13 @@ Kembalikan HANYA JSON ARRAY valid berisi ${count} objek:
               </button>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-slate-900/85 border border-fuchsia-400/55 animate-neon-pulse">
-              <div class="text-[11px] uppercase tracking-widest text-cyan-300 font-bold">Karya Inovasi Pendidikan</div>
-              <div class="text-sm font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-300 mt-0.5">
-                Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd.
+            <div class="p-3.5 rounded-2xl bg-slate-900/85 border border-fuchsia-400/55 animate-neon-pulse flex items-center gap-3 text-left">
+              ${kombelLogoSvg(50)}
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-cyan-300 font-bold">Komunitas Belajar Jaka Tarub 1</div>
+                <div class="text-xs sm:text-sm font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-300 mt-0.5">
+                  Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd. • No. HP. 081904391057
+                </div>
               </div>
             </div>
           </div>
@@ -2833,13 +2918,14 @@ Kembalikan HANYA JSON ARRAY valid berisi ${count} objek:
       <div class="max-w-6xl mx-auto p-4 sm:p-6 space-y-6 animate-fade-up">
         <div class="card-3d p-4 flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            ${mascotSvg(54)}
+            ${kombelLogoSvg(52)}
+            ${mascotSvg(52)}
             <div>
               <h1 class="font-display text-base sm:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-fuchsia-400">
                 SMART ASESMEN SD — PORTAL MURID
               </h1>
               <div class="text-xs text-slate-300"><b>${escHtml(stu.nama)}</b> • ${escHtml(stu.kelasNama)} • ${escHtml(school?.namaSekolah || '')}</div>
-              <div class="text-[11px] text-fuchsia-300 font-bold mt-0.5">Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd.</div>
+              <div class="text-[11px] text-fuchsia-300 font-bold mt-0.5">Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd. • No. HP. 081904391057</div>
             </div>
           </div>
           <button onclick="APP.logout()" class="btn-3d btn-danger">${iconSvg('logout', 'w-4 h-4')} Keluar</button>
@@ -3921,14 +4007,14 @@ Kembalikan HANYA JSON ARRAY valid berisi ${count} objek:
               <thead><tr class="bg-slate-800 text-cyan-300"><th class="border border-slate-600 p-2">No</th><th class="border border-slate-600 p-2">Mapel</th><th class="border border-slate-600 p-2">Materi</th><th class="border border-slate-600 p-2">Tujuan Pembelajaran</th><th class="border border-slate-600 p-2">Indikator</th><th class="border border-slate-600 p-2">Bentuk</th><th class="border border-slate-600 p-2">Level</th></tr></thead>
               <tbody>${docQs.map((q, idx) => `<tr><td class="border border-slate-600 p-2">${idx + 1}</td><td class="border border-slate-600 p-2">${escHtml(q.mapel)}</td><td class="border border-slate-600 p-2">${escHtml(q.materi)}</td><td class="border border-slate-600 p-2">${escHtml(q.tp)}</td><td class="border border-slate-600 p-2">${escHtml(q.indikator)}</td><td class="border border-slate-600 p-2">${escHtml(q.bentuk)}</td><td class="border border-slate-600 p-2">${escHtml(q.levelKognitif)}</td></tr>`).join('')}</tbody>
             </table>` : ''}
-
-            ${STATE.reportDocType === 'nilai' ? `<table class="w-full text-left text-xs border-collapse border border-slate-600">
-              <thead><tr class="bg-slate-800 text-cyan-300"><th class="border border-slate-600 p-2">No</th><th class="border border-slate-600 p-2">Nama Murid</th><th class="border border-slate-600 p-2">Kelas</th><th class="border border-slate-600 p-2">Asesmen</th><th class="border border-slate-600 p-2">Mapel</th><th class="border border-slate-600 p-2">Nilai Akhir</th></tr></thead>
-              <tbody>${submissions.map((s, idx) => `<tr><td class="border border-slate-600 p-2">${idx + 1}</td><td class="border border-slate-600 p-2">${escHtml(s.studentName)}</td><td class="border border-slate-600 p-2">${escHtml(s.studentClass)}</td><td class="border border-slate-600 p-2">${escHtml(s.assessmentTitle)}</td><td class="border border-slate-600 p-2">${escHtml(s.mapel)}</td><td class="border border-slate-600 p-2 font-bold">${s.grading?.finalPercentage ?? 0}</td></tr>`).join('')}</tbody>
-            </table>` : ''}
-
-            <div class="pt-6 flex justify-between text-xs">
-              <div><div class="font-bold">Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd.</div><div class="opacity-70">SMART ASESMEN SD</div></div>
+            <div class="pt-6 flex justify-between items-center text-xs">
+              <div class="flex items-center gap-3">
+                ${kombelLogoSvg(44)}
+                <div>
+                  <div class="font-bold">Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd. • No. HP. 081904391057</div>
+                  <div class="opacity-70">Komunitas Belajar Jaka Tarub 1 • SMART ASESMEN SD</div>
+                </div>
+              </div>
               <div class="text-right"><div>Guru Mata Pelajaran / Wali Kelas,</div><div class="mt-12 font-bold underline">${escHtml(STATE.currentUser.data.nama)}</div></div>
             </div>
           </div>
@@ -3988,8 +4074,12 @@ Kembalikan HANYA JSON ARRAY valid berisi ${count} objek:
                 <label class="btn-3d btn-ghost text-xs cursor-pointer">Restore Backup (.JSON)<input type="file" accept=".json" onchange="APP.restoreSchoolJSON(this)" class="hidden" /></label>
                 <button onclick="APP.downloadStandaloneHtml()" class="btn-3d btn-cyan text-xs">${iconSvg('download', 'w-4 h-4')} Download Aplikasi (.HTML)</button>
               </div>
-              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-fuchsia-500/40 text-xs text-fuchsia-200 font-bold mt-3">
-                Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd.
+              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-fuchsia-500/40 text-xs text-fuchsia-200 font-bold mt-3 flex items-center gap-3">
+                ${kombelLogoSvg(42)}
+                <div>
+                  <div>Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd. • No. HP. 081904391057</div>
+                  <div class="text-[11px] text-cyan-300 font-semibold mt-0.5">Komunitas Belajar Jaka Tarub 1</div>
+                </div>
               </div>
             </div>
           </div>
@@ -4014,10 +4104,10 @@ Kembalikan HANYA JSON ARRAY valid berisi ${count} objek:
         <aside class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 flex flex-col justify-between bg-[#070b1d]/92 backdrop-blur-2xl border-r border-cyan-500/30 shadow-[4px_0_32px_rgba(0,245,255,0.16)] transition-transform duration-300 print:hidden ${STATE.mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}">
           <div class="p-4 border-b border-cyan-500/20 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              ${mascotSvg(44)}
+              ${kombelLogoSvg(44)}
               <div>
                 <div class="font-display font-black text-sm tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-fuchsia-400">SMART ASESMEN</div>
-                <div class="text-[10px] font-bold text-cyan-300 uppercase tracking-widest">SD 3D NEON STUDIO</div>
+                <div class="text-[10px] font-bold text-cyan-300 tracking-wide">Komunitas Belajar Jaka Tarub 1</div>
               </div>
             </div>
             <button onclick="STATE.mobileMenuOpen=false;renderApp()" class="lg:hidden p-1.5 text-slate-300 cursor-pointer">${iconSvg('x', 'w-5 h-5')}</button>
@@ -4069,11 +4159,16 @@ Kembalikan HANYA JSON ARRAY valid berisi ${count} objek:
           </main>
 
           <footer class="px-6 py-4 border-t border-cyan-500/20 bg-slate-950/75 text-center space-y-1 print:hidden">
-            <div class="text-xs sm:text-sm font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-300">
-              Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd.
-            </div>
-            <div class="text-[11px] text-slate-400">
-              SMART ASESMEN SD • Platform Pembuat Soal AI & Evaluasi Pembelajaran Sekolah Dasar Kelas 1–6
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              ${kombelLogoSvg(38)}
+              <div class="text-left">
+                <div class="text-xs sm:text-sm font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-300">
+                  Aplikasi ini dibuat oleh Eko Angga Purnomo, S.Pd. • No. HP. 081904391057
+                </div>
+                <div class="text-[11px] text-slate-400">
+                  Komunitas Belajar Jaka Tarub 1 • SMART ASESMEN SD — Platform Pembuat Soal AI & Evaluasi Pembelajaran SD Kelas 1–6
+                </div>
+              </div>
             </div>
           </footer>
         </div>
